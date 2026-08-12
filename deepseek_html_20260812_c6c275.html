@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT® Reading & Writing · Practice Test 4 Strategy Session</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f7fa;
+      color: #1d1f2c;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .passage, .q-stem, blockquote {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 28px;
+      background: #0b0e1a;
+      color: #f0f2f8;
+      border-bottom: 2px solid #f0c94d;
+      flex-wrap: wrap;
+    }
+
+    .topbar .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .topbar .brand span {
+      color: #f0c94d;
+    }
+
+    .topbar .spacer {
+      flex: 1;
+    }
+
+    .score-pill {
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 40px;
+      white-space: nowrap;
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 8px;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .timer.low {
+      color: #f0c94d;
+    }
+
+    .tbtn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tbtn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      max-width: 1300px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .rail {
+      position: sticky;
+      top: 56px;
+      align-self: start;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      padding: 24px 12px 40px 20px;
+      background: #f0f2f7;
+      border-right: 1px solid #d9dde7;
+    }
+
+    .rail-progress {
+      padding: 0 8px 20px 8px;
+    }
+
+    .rail-progress-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4e546b;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .rail-progress-bar {
+      height: 5px;
+      background: #cdd2dd;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .rail-progress-fill {
+      height: 100%;
+      background: #1f7b5d;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .navlink {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      margin-bottom: 2px;
+      color: #1d1f2c;
+      text-decoration: none;
+      transition: 0.1s ease;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .navlink:hover {
+      background: #ffffffcc;
+    }
+
+    .navlink.active {
+      background: #ffffff;
+      box-shadow: inset 4px 0 0 #f0c94d;
+    }
+
+    .navnum {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: #cdd2dd;
+      color: #1d1f2c;
+    }
+
+    .navlink.done .navnum {
+      background: #1f7b5d;
+      color: #fff;
+    }
+
+    .navtext {
+      font-size: 13.5px;
+      line-height: 1.2;
+    }
+
+    .navsub {
+      font-size: 11px;
+      color: #4e546b;
+      font-weight: 400;
+    }
+
+    .content {
+      padding: 32px 36px 120px;
+      min-width: 0;
+      background: #f6f7fa;
+    }
+
+    .hero {
+      background: #ffffff;
+      border: 1px solid #d9dde7;
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1f7b5d;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      margin: 10px 0 12px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #3b4055;
+      line-height: 1.7;
+      max-width: 660px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta div {
+      font-size: 13px;
+      color: #3b4055;
+    }
+
+    .hero-meta b {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      color: #0b0e1a;
+      margin-top: 2px;
+    }
+
+    .start-cta {
+      margin-top: 24px;
+      background: #0b0e1a;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .start-cta:hover {
+      background: #262b40;
+    }
+
+    .module {
+      margin-bottom: 56px;
+      scroll-margin-top: 80px;
+    }
+
+    .module-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .module-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #0b0e1a;
+      color: #f0c94d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      flex: none;
+    }
+
+    .module-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .module-head .subtitle {
+      font-size: 14px;
+      color: #4e546b;
+      font-weight: 400;
+    }
+
+    .timechip {
+      font-size: 11px;
+      font-weight: 700;
+      background: #f0e7c9;
+      color: #4d3e1a;
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-left: auto;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .teach {
+      background: #ffffff;
+      border: 1px solid #d9dde7;
+      border-radius: 16px;
+      padding: 22px 28px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .teach h3 {
+      font-size: 15px;
+      margin: 18px 0 6px;
+      font-weight: 700;
+    }
+
+    .teach h3:first-child {
+      margin-top: 0;
+    }
+
+    .steps {
+      margin: 8px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      padding: 8px 0 8px 34px;
+      position: relative;
+      border-top: 1px dashed #e2e5ed;
+    }
+
+    .steps li:first-child {
+      border-top: none;
+    }
+
+    .steps b {
+      color: #0b0e1a;
+    }
+
+    .stepnum {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0b0e1a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .watch {
+      margin: 12px 0 4px;
+      font-size: 14px;
+      background: #f6f4ec;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border-left: 4px solid #f0c94d;
+    }
+
+    .watch b {
+      color: #b13e3e;
+    }
+
+    .remember {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: #f6f4ec;
+      border-left: 4px solid #f0c94d;
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+    }
+
+    .remember b {
+      color: #4d3e1a;
+    }
+
+    .qcard {
+      background: #ffffff;
+      border: 1px solid #d9dde7;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      margin-bottom: 16px;
+    }
+
+    .qcard-head {
+      background: #0b0e1a;
+      color: #fff;
+      padding: 10px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .qcard-head i {
+      width: 14px;
+      height: 14px;
+      border-radius: 6px;
+      background: #f0c94d;
+      display: inline-block;
+    }
+
+    .qcard-body {
+      padding: 24px 28px;
+    }
+
+    .passage {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1d1f2c;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      background: #f8f9fc;
+      border-radius: 12px;
+      border: 1px solid #e2e5ed;
+    }
+
+    .passage .ev {
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    .passage .ev.lit {
+      background: #f0e7c9;
+      box-shadow: 0 0 0 2px #f0c94d;
+    }
+
+    .evidence-tag {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4d3e1a;
+      background: #f0c94d;
+      padding: 1px 8px;
+      border-radius: 40px;
+      margin-left: 6px;
+      vertical-align: 2px;
+    }
+
+    .passage .ev.lit .evidence-tag {
+      display: inline;
+    }
+
+    .q-stem {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0b0e1a;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      background: #f8f9fc;
+      border: 1.5px solid #d9dde7;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14.5px;
+      color: #1d1f2c;
+      transition: 0.1s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .choice:hover:not(:disabled) {
+      border-color: #7c85a0;
+      background: #f0f2f7;
+    }
+
+    .choice-letter {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #7c85a0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .choice-text {
+      padding-top: 2px;
+      line-height: 1.5;
+    }
+
+    .choice:disabled {
+      cursor: default;
+    }
+
+    .choice.correct {
+      background: #e2f3ed;
+      border-color: #1f7b5d;
+    }
+
+    .choice.correct .choice-letter {
+      background: #1f7b5d;
+      border-color: #1f7b5d;
+      color: #fff;
+    }
+
+    .choice.incorrect {
+      background: #fce8e8;
+      border-color: #b13e3e;
+    }
+
+    .choice.incorrect .choice-letter {
+      background: #b13e3e;
+      border-color: #b13e3e;
+      color: #fff;
+    }
+
+    .choice.dim {
+      opacity: 0.45;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      display: none;
+      border: 1px solid #d9dde7;
+      background: #f8f9fc;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback .verdict {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback .verdict.right {
+      color: #1f7b5d;
+    }
+
+    .feedback .verdict.wrong {
+      color: #b13e3e;
+    }
+
+    .feedback .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .recap-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid #d9dde7;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.1s;
+    }
+
+    .recap-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #cdd2dd;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: transparent;
+    }
+
+    .recap-item.on .recap-check {
+      background: #1f7b5d;
+      border-color: #1f7b5d;
+    }
+
+    .score-summary {
+      background: #0b0e1a;
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 36px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .score-summary .big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 44px;
+      font-weight: 700;
+      color: #f0c94d;
+    }
+
+    .score-summary p {
+      font-size: 14px;
+      color: #cdd2dd;
+      max-width: 500px;
+      margin: 10px auto 0;
+    }
+
+    .framework-list {
+      counter-reset: fw;
+      padding: 0;
+      margin: 8px 0 0;
+      list-style: none;
+    }
+
+    .framework-list li {
+      counter-increment: fw;
+      position: relative;
+      padding: 10px 0 10px 38px;
+      border-top: 1px dashed #e2e5ed;
+      font-size: 14.5px;
+    }
+
+    .framework-list li:first-child {
+      border-top: none;
+    }
+
+    .framework-list li::before {
+      content: counter(fw);
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0b0e1a;
+      color: #f0c94d;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        position: sticky;
+        top: 56px;
+        height: auto;
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid #d9dde7;
+        background: #f0f2f7;
+        z-index: 50;
+      }
+      .rail-progress {
+        display: none;
+      }
+      .navlink {
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        width: 72px;
+        padding: 6px 4px;
+        gap: 4px;
+      }
+      .navtext {
+        font-size: 10px;
+        text-align: center;
+      }
+      .navsub {
+        display: none;
+      }
+      .content {
+        padding: 20px 16px 80px;
+      }
+      .recap-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta {
+        gap: 16px;
+      }
+      .topbar {
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">SAT<span>Practice</span> · Test 4</div>
+  <div class="spacer"></div>
+  <div class="score-pill" id="scorePill">Score 0/18</div>
+  <div class="timer-wrap">
+    <span class="timer mono" id="sessionTimer">120:00</span>
+    <button class="tbtn" id="timerBtn">Start</button>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="rail" id="rail">
+    <div class="rail-progress">
+      <div class="rail-progress-label">Session progress</div>
+      <div class="rail-progress-bar"><div class="rail-progress-fill" id="progressFill"></div></div>
+    </div>
+    <a class="navlink" data-target="intro"><span class="navnum">•</span><span><span class="navtext">Start</span><br><span class="navsub">Overview</span></span></a>
+    <a class="navlink" data-target="m1"><span class="navnum">1</span><span><span class="navtext">Words in Context</span><br><span class="navsub">Set 1</span></span></a>
+    <a class="navlink" data-target="m2"><span class="navnum">2</span><span><span class="navtext">Words in Context</span><br><span class="navsub">Set 2</span></span></a>
+    <a class="navlink" data-target="m3"><span class="navnum">3</span><span><span class="navtext">Main Idea & Structure</span><br><span class="navsub">Set 1</span></span></a>
+    <a class="navlink" data-target="m4"><span class="navnum">4</span><span><span class="navtext">Main Idea & Structure</span><br><span class="navsub">Set 2</span></span></a>
+    <a class="navlink" data-target="m5"><span class="navnum">5</span><span><span class="navtext">Command of Evidence</span><br><span class="navsub">Synthesis</span></span></a>
+    <a class="navlink" data-target="m6"><span class="navnum">6</span><span><span class="navtext">Grammar & Conventions</span><br><span class="navsub">Set 1</span></span></a>
+    <a class="navlink" data-target="m7"><span class="navnum">7</span><span><span class="navtext">Grammar & Conventions</span><br><span class="navsub">Set 2</span></span></a>
+    <a class="navlink" data-target="m8"><span class="navnum">8</span><span><span class="navtext">Transitions & Synthesis</span><br><span class="navsub">Set 1</span></span></a>
+    <a class="navlink" data-target="m9"><span class="navnum">9</span><span><span class="navtext">Transitions & Synthesis</span><br><span class="navsub">Set 2</span></span></a>
+    <a class="navlink" data-target="recap"><span class="navnum">✓</span><span><span class="navtext">Wrap-up</span><br><span class="navsub">Score & checklist</span></span></a>
+  </nav>
+
+  <main class="content">
+
+    <!-- INTRO -->
+    <section class="hero" id="intro">
+      <div class="eyebrow">SAT Practice Test 4 · Reading & Writing</div>
+      <h1>Interactive Strategy Session</h1>
+      <p>Work through 18 questions from the official SAT Practice Test 4. Each question includes the passage, answer choices, and a detailed explanation. When you answer, the evidence in the passage will light up to show you where the answer comes from.</p>
+      <div class="hero-meta">
+        <div>Modules<b>9</b></div>
+        <div>Practice questions<b>18</b></div>
+        <div>Suggested pace<b>~12 min / module</b></div>
+        <div>Total time<b>120 min</b></div>
+      </div>
+      <button class="start-cta" id="startSession">Start 120‑minute timer</button>
+    </section>
+
+    <!-- MODULE 1: Words in Context Set 1 -->
+    <section class="module" id="m1">
+      <div class="module-head">
+        <div class="module-badge">1</div>
+        <div><h2>Words in Context</h2><div class="subtitle">Precise word choice · Set 1</div></div>
+        <div class="timechip">~10 min</div>
+      </div>
+      <div class="teach">
+        <p>When completing a vocabulary-in-context question:</p>
+        <ul class="steps">
+          <li><div class="stepnum">1</div>Read the sentence carefully and identify the context clues.</li>
+          <li><div class="stepnum">2</div>Predict what word would fit logically in the blank.</li>
+          <li><div class="stepnum">3</div>Select the answer choice that best matches your prediction.</li>
+        </ul>
+        <div class="remember"><b>Remember:</b> The correct answer will be the one that best fits the <b>specific context</b> of the passage.</div>
+      </div>
+
+      <!-- Q1: OSIRIS-REx -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 1</div>
+        <div class="qcard-body">
+          <div class="passage" id="p1">
+            The spacecraft OSIRIS-REx briefly made contact with the asteroid 101955 Bennu in 2020. NASA scientist Daniella DellaGiustina reports that despite facing the unexpected obstacle of a surface mostly covered in boulders, OSIRIS-REx successfully <span class="ev" data-ev="1a">a sample of the surface, gathering pieces of it to bring back to Earth.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q1" data-correct="1" data-evidence="1a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">attached</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">collected</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">followed</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">replaced</span></button>
+          </div>
+          <div class="feedback" id="fb-q1"></div>
+        </div>
+      </div>
+
+      <!-- Q2: Moon's surface -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 2</div>
+        <div class="qcard-body">
+          <div class="passage" id="p2">
+            Research conducted by planetary scientist Katarina Miljkovic suggests that the Moon's surface may not accurately <span class="ev" data-ev="2a">early impact events. When the Moon was still forming, its surface was softer, and asteroid or meteoroid impacts would have left less of an impression; thus, evidence of early impacts may no longer be present.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q2" data-correct="0" data-evidence="2a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">reflect</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">receive</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">evaluate</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">mimic</span></button>
+          </div>
+          <div class="feedback" id="fb-q2"></div>
+        </div>
+      </div>
+
+      <!-- Q3: Handedness -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 3</div>
+        <div class="qcard-body">
+          <div class="passage" id="p3">
+            Handedness, a preferential use of either the right or left hand, typically is easy to observe in humans. Because this trait is present but less <span class="ev" data-ev="3a">in many other animals, animal-behavior researchers often employ tasks specially designed to reveal individual animals' preferences for a certain hand or paw.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q3" data-correct="0" data-evidence="3a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">recognizable</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">intriguing</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">significant</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">useful</span></button>
+          </div>
+          <div class="feedback" id="fb-q3"></div>
+        </div>
+      </div>
+
+      <!-- Q4: Bosch influence -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 4</div>
+        <div class="qcard-body">
+          <div class="passage" id="p4">
+            It is by no means <span class="ev" data-ev="4a">to recognize the influence of Dutch painter Hieronymus Bosch on Ali Banisadr's paintings; indeed, Banisadr himself cites Bosch as an inspiration. However, some scholars have suggested that the ancient Mesopotamian poem Epic of Gilgamesh may have had a far greater impact on Banisadr's work.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q4" data-correct="2" data-evidence="4a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">substantial</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">satisfying</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">unimportant</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">appropriate</span></button>
+          </div>
+          <div class="feedback" id="fb-q4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: Words in Context Set 2 -->
+    <section class="module" id="m2">
+      <div class="module-head">
+        <div class="module-badge">2</div>
+        <div><h2>Words in Context</h2><div class="subtitle">Precise word choice · Set 2</div></div>
+        <div class="timechip">~10 min</div>
+      </div>
+      <div class="teach">
+        <p>Continue practicing vocabulary-in-context questions. Focus on the <b>logical relationship</b> between the blank and the surrounding text.</p>
+      </div>
+
+      <!-- Q5: Fashion resale market -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 2 · QUESTION 1</div>
+        <div class="qcard-body">
+          <div class="passage" id="p5">
+            The fashion resale market, in which consumers purchase secondhand clothing from stores and online sellers, generated nearly $30 billion globally in 2019. Expecting to see continued growth, some analysts <span class="ev" data-ev="5a">that revenues will more than double by 2028.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q5" data-correct="3" data-evidence="5a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">produced</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">denied</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">worried</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">predicted</span></button>
+          </div>
+          <div class="feedback" id="fb-q5"></div>
+        </div>
+      </div>
+
+      <!-- Q6: Carbon nanotubes -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 2 · QUESTION 2</div>
+        <div class="qcard-body">
+          <div class="passage" id="p6">
+            Artificially delivering biomolecules to plant cells is an important component of protecting plants from pathogens, but it is difficult to transmit biomolecules through the layers of the plant cell wall. Markita del Carpio Landry and her colleagues have shown that it may be possible to <span class="ev" data-ev="6a">this problem by transmitting molecules through carbon nanotubes, which can cross cell walls.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q6" data-correct="3" data-evidence="6a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">conceptualize</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">neglect</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">illustrate</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">overcome</span></button>
+          </div>
+          <div class="feedback" id="fb-q6"></div>
+        </div>
+      </div>
+
+      <!-- Q7: Particle physicists -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 2 · QUESTION 3</div>
+        <div class="qcard-body">
+          <div class="passage" id="p7">
+            Particle physicists like Ayana Holloway Arce and Aida El-Khadra spend much of their time <span class="ev" data-ev="7a">what is invisible to the naked eye: using sophisticated technology, they closely examine the behavior of subatomic particles, the smallest detectable parts of matter.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q7" data-correct="1" data-evidence="7a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">selecting</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">inspecting</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">creating</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">deciding</span></button>
+          </div>
+          <div class="feedback" id="fb-q7"></div>
+        </div>
+      </div>
+
+      <!-- Q8: Little Foot -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 2 · QUESTION 4</div>
+        <div class="qcard-body">
+          <div class="passage" id="p8">
+            Anthropologist Kristian J. Carlson and colleagues examined the fossilized clavicle and shoulder bones of a 3.6-million-year-old early hominin known as "Little Foot." They found that these bones were <span class="ev" data-ev="8a">the clavicle and shoulder bones of modern apes that are frequent climbers, such as gorillas and chimpanzees, suggesting that Little Foot had adapted to life in the trees.<span class="evidence-tag">CONTEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical and precise word or phrase?</div>
+          <div class="choices" data-qid="q8" data-correct="1" data-evidence="8a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">surpassed by</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">comparable to</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">independent of</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">obtained from</span></button>
+          </div>
+          <div class="feedback" id="fb-q8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: Main Idea & Structure Set 1 -->
+    <section class="module" id="m3">
+      <div class="module-head">
+        <div class="module-badge">3</div>
+        <div><h2>Main Idea & Structure</h2><div class="subtitle">Identifying central claims · Set 1</div></div>
+        <div class="timechip">~12 min</div>
+      </div>
+      <div class="teach">
+        <ul class="steps">
+          <li><div class="stepnum">1</div>Read the entire passage carefully.</li>
+          <li><div class="stepnum">2</div>Identify the <b>main claim</b> or <b>purpose</b> of the text.</li>
+          <li><div class="stepnum">3</div>Eliminate choices that are too narrow, too broad, or unsupported.</li>
+        </ul>
+        <div class="remember"><b>Remember:</b> The main idea is the <b>overall point</b> the author is making, not a supporting detail.</div>
+      </div>
+
+      <!-- Q9: Shop owner's picture -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 5</div>
+        <div class="qcard-body">
+          <div class="passage" id="p9">
+            <span class="ev" data-ev="9a">It did seem that the picture failed to fit in with the rest of the shop. A persuasive young fellow who claimed he was closing out his stock let the old man have it for what he called a song. It was only a little out-of-the-way store which subsisted chiefly on the framing of pictures. The old man looked around at his views of the city, his pictures of cats and dogs, his flaming bits of landscape. "Don't belong in here," he fumed. And yet the old man was secretly proud of his acquisition. There was a hidden dignity in his scowling as he shuffled about pondering the least ridiculous place for the picture.<span class="evidence-tag">TEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice best states the main purpose of the text?</div>
+          <div class="choices" data-qid="q9" data-correct="0" data-evidence="9a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">To reveal the shop owner's conflicted feelings about the new picture</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">To convey the shop owner's resentment of the person he got the new picture from</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">To describe the items that the shop owner most highly prizes</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">To explain differences between the new picture and other pictures in the shop</span></button>
+          </div>
+          <div class="feedback" id="fb-q9"></div>
+        </div>
+      </div>
+
+      <!-- Q10: Black Finger poem -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 6</div>
+        <div class="qcard-body">
+          <div class="passage" id="p10">
+            <span class="ev" data-ev="10a">I have just seen a most beautiful thing, Slim and still, Against a gold, gold sky, A straight black cypress, Sensitive, Exquisite, A black finger Pointing upwards. Why, beautiful still finger, are you black? And why are you pointing upwards?<span class="evidence-tag">TEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice best describes the overall structure of the text?</div>
+          <div class="choices" data-qid="q10" data-correct="1" data-evidence="10a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">The speaker assesses a natural phenomenon, then questions the accuracy of her assessment.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">The speaker describes a distinctive sight in nature, then ponders what meaning to attribute to that sight.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">The speaker presents an outdoor scene, then considers a human behavior occurring within that scene.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">The speaker examines her surroundings, then speculates about their influence on her emotional state.</span></button>
+          </div>
+          <div class="feedback" id="fb-q10"></div>
+        </div>
+      </div>
+
+      <!-- Q11: Whitman poem -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 7</div>
+        <div class="qcard-body">
+          <div class="passage" id="p11">
+            <span class="ev" data-ev="11a">I HEAR it is charged against me that I seek to destroy institutions; But really I am neither for nor against institutions (What indeed have I in common with them? Or what with the destruction of them?), Only I will establish in the Mannahatta [Manhattan] and in every city of These States, inland and seaboard, And in the fields and woods, and above every keel [ship] little or large, that dents the water, Without edifices, or rules, or trustees, or any argument, The institution of the dear love of comrades.<span class="evidence-tag">TEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice best describes the overall structure of the text?</div>
+          <div class="choices" data-qid="q11" data-correct="3" data-evidence="11a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">The speaker questions an increasingly prevalent attitude, then summarizes his worldview.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">The speaker regrets his isolation from others, then predicts a profound change in society.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">The speaker concedes his personal shortcomings, then boasts of his many achievements.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">The speaker addresses a criticism leveled against him, then announces a grand ambition of his.</span></button>
+          </div>
+          <div class="feedback" id="fb-q11"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: Main Idea & Structure Set 2 -->
+    <section class="module" id="m4">
+      <div class="module-head">
+        <div class="module-badge">4</div>
+        <div><h2>Main Idea & Structure</h2><div class="subtitle">Identifying central claims · Set 2</div></div>
+        <div class="timechip">~12 min</div>
+      </div>
+      <div class="teach">
+        <p>Continue practicing main idea and structure questions. Pay attention to how the author <b>organizes</b> their argument.</p>
+      </div>
+
+      <!-- Q12: Mimosa tree -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 8</div>
+        <div class="qcard-body">
+          <div class="passage" id="p12">
+            <span class="ev" data-ev="12a">The mimosa tree evolved in East Asia, where the beetle Bruchidius terrenus preys on its seeds. In 1785, mimosa trees were introduced to North America, far from any B. terrenus. But evolutionary links between predators and their prey can persist across centuries and continents. Around 2001, B. terrenus was introduced in southeastern North America near where botanist Shu-Mei Chang and colleagues had been monitoring mimosa trees. Within a year, 93 percent of the trees had been attacked by the beetles.<span class="evidence-tag">TEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice best describes the function of the third sentence in the overall structure of the text?</div>
+          <div class="choices" data-qid="q12" data-correct="1" data-evidence="12a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">It states the hypothesis that Chang and colleagues had set out to investigate using mimosa trees and B. terrenus.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">It presents a generalization that is exemplified by the discussion of the mimosa trees and B. terrenus.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">It offers an alternative explanation for the findings of Chang and colleagues.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">It provides context that clarifies why the species mentioned spread to new locations.</span></button>
+          </div>
+          <div class="feedback" id="fb-q12"></div>
+        </div>
+      </div>
+
+      <!-- Q13: Social systems texts -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 9</div>
+        <div class="qcard-body">
+          <div class="passage" id="p13">
+            <span class="ev" data-ev="13a"><b>Text 1</b> Conventional wisdom long held that human social systems evolved in stages, beginning with hunter-gatherers forming small bands of members with roughly equal status. The shift to agriculture about 12,000 years ago sparked population growth that led to the emergence of groups with hierarchical structures: associations of clans first, then chiefdoms, and finally, bureaucratic states.<br><br><b>Text 2</b> In a 2021 book, anthropologist David Graeber and archaeologist David Wengrow maintain that humans have always been socially flexible, alternately forming systems based on hierarchy and collective ones with decentralized leadership. The authors point to evidence that as far back as 50,000 years ago some hunter-gatherers adjusted their social structures seasonally, at times dispersing in small groups but also assembling into communities that included esteemed individuals.<span class="evidence-tag">TEXTS</span></span>
+          </div>
+          <div class="q-stem">Based on the texts, how would Graeber and Wengrow (Text 2) most likely respond to the "conventional wisdom" presented in Text 1?</div>
+          <div class="choices" data-qid="q13" data-correct="1" data-evidence="13a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">By conceding the importance of hierarchical systems but asserting the greater significance of decentralized collective societies</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">By disputing the idea that developments in social structures have followed a linear progression through distinct stages</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">By acknowledging that hierarchical roles likely weren't a part of social systems before the rise of agriculture</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">By challenging the assumption that groupings of hunter-gatherers were among the earliest forms of social structure</span></button>
+          </div>
+          <div class="feedback" id="fb-q13"></div>
+        </div>
+      </div>
+
+      <!-- Q14: The Secret Garden -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 10</div>
+        <div class="qcard-body">
+          <div class="passage" id="p14">
+            <span class="ev" data-ev="14a">Mary was an odd, determined little person, and now she had something interesting to be determined about, she was very much absorbed, indeed. She worked and dug and pulled up weeds steadily, only becoming more pleased with her work every hour instead of tiring of it. It seemed to her like a fascinating sort of play.<span class="evidence-tag">TEXT</span></span>
+          </div>
+          <div class="q-stem">Which choice best states the main idea of the text?</div>
+          <div class="choices" data-qid="q14" data-correct="3" data-evidence="14a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">Mary hides in the garden to avoid doing her chores.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Mary is getting bored with pulling up so many weeds in the garden.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Mary is clearing out the garden to create a space to play.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">Mary feels very satisfied when she's taking care of the garden.</span></button>
+          </div>
+          <div class="feedback" id="fb-q14"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: Command of Evidence -->
+    <section class="module" id="m5">
+      <div class="module-head">
+        <div class="module-badge">5</div>
+        <div><h2>Command of Evidence</h2><div class="subtitle">Synthesis · Data analysis</div></div>
+        <div class="timechip">~12 min</div>
+      </div>
+      <div class="teach">
+        <p>Evidence questions ask you to find the choice that <b>best supports</b> or <b>best uses</b> information from the passage, notes, or data.</p>
+        <ul class="steps">
+          <li><div class="stepnum">1</div>Understand the claim or goal.</li>
+          <li><div class="stepnum">2</div>Look for the option that directly connects to the evidence.</li>
+          <li><div class="stepnum">3</div>Eliminate options that are irrelevant or don't fully address the goal.</li>
+        </ul>
+      </div>
+
+      <!-- Q15: Organic farms graph -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 11</div>
+        <div class="qcard-body">
+          <div class="passage" id="p15">
+            <span class="ev" data-ev="15a">Organic farming is a method of growing food that tries to reduce environmental harm by using natural forms of pest control and avoiding fertilizers made with synthetic materials. Organic farms are still a small fraction of the total farms in the United States, but they have been becoming more popular. According to the US Department of Agriculture, in 2016 California had between 2,600 and 2,800 organic farms and<span class="evidence-tag">GRAPH DATA</span></span>
+          </div>
+          <div class="q-stem">Which choice most effectively uses data from the graph to complete the text?</div>
+          <div class="choices" data-qid="q15" data-correct="0" data-evidence="15a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">Washington had between 600 and 800 organic farms.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">New York had fewer than 800 organic farms.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Wisconsin and Iowa each had between 1,200 and 1,400 organic farms.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">Pennsylvania had more than 1,200 organic farms.</span></button>
+          </div>
+          <div class="feedback" id="fb-q15"></div>
+        </div>
+      </div>
+
+      <!-- Q16: Flycatcher hypothesis -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 12</div>
+        <div class="qcard-body">
+          <div class="passage" id="p16">
+            <span class="ev" data-ev="16a">Biologist Valentina Gomez-Bahamon and her team have investigated two subspecies of the fork-tailed flycatcher bird that live in the same region in Colombia, but one subspecies migrates south for part of the year, and the other doesn't. The researchers found that, due to slight differences in feather shape, the feathers of migratory fork-tailed flycatcher males make a sound during flight that is higher pitched than that made by the feathers of nonmigratory males. The researchers hypothesize that fork-tailed flycatcher females are attracted to the specific sound made by the males of their own subspecies, and that over time the females' preference will drive further genetic and anatomical divergence between the subspecies.<span class="evidence-tag">HYPOTHESIS</span></span>
+          </div>
+          <div class="q-stem">Which finding, if true, would most directly support Gomez-Bahamon and her team's hypothesis?</div>
+          <div class="choices" data-qid="q16" data-correct="1" data-evidence="16a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">The feathers located on the wings of the migratory fork-tailed flycatchers have a narrower shape than those of the nonmigratory birds, which allows them to fly long distances.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Over several generations, the sound made by the feathers of migratory male fork-tailed flycatchers grows progressively higher pitched relative to that made by the feathers of nonmigratory males.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Fork-tailed flycatchers communicate different messages to each other depending on whether their feathers create high-pitched or low-pitched sounds.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">The breeding habits of the migratory and nonmigratory fork-tailed flycatchers remained generally the same over several generations.</span></button>
+          </div>
+          <div class="feedback" id="fb-q16"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6: Grammar & Conventions Set 1 -->
+    <section class="module" id="m6">
+      <div class="module-head">
+        <div class="module-badge">6</div>
+        <div><h2>Grammar & Conventions</h2><div class="subtitle">Standard English · Set 1</div></div>
+        <div class="timechip">~10 min</div>
+      </div>
+      <div class="teach">
+        <p>Pay attention to:</p>
+        <ul class="steps">
+          <li><div class="stepnum">1</div><b>Subject-verb agreement</b> — the subject and verb must match in number.</li>
+          <li><div class="stepnum">2</div><b>Punctuation</b> — commas, semicolons, colons, dashes, apostrophes.</li>
+          <li><div class="stepnum">3</div><b>Modifier placement</b> — modifiers should be next to the noun they describe.</li>
+        </ul>
+      </div>
+
+      <!-- Q17: Ghostwriters -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 19</div>
+        <div class="qcard-body">
+          <div class="passage" id="p17">
+            Literary agents estimate that more than half of all nonfiction books credited to a celebrity or other public figure are in fact written by ghostwriters, professional authors who are paid to write other <span class="ev" data-ev="17a">but whose names never appear on book covers.<span class="evidence-tag">PUNCTUATION</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text so that it conforms to the conventions of Standard English?</div>
+          <div class="choices" data-qid="q17" data-correct="0" data-evidence="17a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">people's stories</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">peoples story's</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">peoples stories</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">people's story's</span></button>
+          </div>
+          <div class="feedback" id="fb-q17"></div>
+        </div>
+      </div>
+
+      <!-- Q18: Wood frog -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 20</div>
+        <div class="qcard-body">
+          <div class="passage" id="p18">
+            Like other amphibians, the wood frog (Rana sylvatica) is unable to generate its own heat, so during periods of subfreezing temperatures, it <span class="ev" data-ev="18a">by producing large amounts of glucose, a sugar that helps prevent damaging ice from forming inside its cells.<span class="evidence-tag">VERB TENSE</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text so that it conforms to the conventions of Standard English?</div>
+          <div class="choices" data-qid="q18" data-correct="3" data-evidence="18a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">had survived</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">survived</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">would survive</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">survives</span></button>
+          </div>
+          <div class="feedback" id="fb-q18"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7: Grammar & Conventions Set 2 -->
+    <section class="module" id="m7">
+      <div class="module-head">
+        <div class="module-badge">7</div>
+        <div><h2>Grammar & Conventions</h2><div class="subtitle">Standard English · Set 2</div></div>
+        <div class="timechip">~10 min</div>
+      </div>
+      <div class="teach">
+        <p>Continue practicing grammar and punctuation questions. Focus on <b>sentence structure</b> and <b>logical connections</b> between clauses.</p>
+      </div>
+
+      <!-- Q19: Etel Adnan -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 22</div>
+        <div class="qcard-body">
+          <div class="passage" id="p19">
+            In many of her landscape paintings from the 1970s and 1980s, Lebanese American artist Etel Adnan worked to capture the essence of California's fog-shrouded Mount Tamalpais region through abstraction, using splotches of color to represent the area's features. Interestingly, the triangle representing the mountain itself <span class="ev" data-ev="19a">among the few defined figures in her paintings.<span class="evidence-tag">SUBJECT-VERB</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text so that it conforms to the conventions of Standard English?</div>
+          <div class="choices" data-qid="q19" data-correct="3" data-evidence="19a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">are</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">have been</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">were</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">is</span></button>
+          </div>
+          <div class="feedback" id="fb-q19"></div>
+        </div>
+      </div>
+
+      <!-- Q20: Marie Watt -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 23</div>
+        <div class="qcard-body">
+          <div class="passage" id="p20">
+            Seneca sculptor Marie Watt's blanket art comes in a range of shapes and sizes. In 2004, Watt sewed strips of blankets together to craft a 10-by-13-inch <span class="ev" data-ev="20a">in 2014, she arranged folded blankets into two large stacks and then cast them in bronze, creating two curving 18-foot-tall blue-bronze pillars.<span class="evidence-tag">PUNCTUATION</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text so that it conforms to the conventions of Standard English?</div>
+          <div class="choices" data-qid="q20" data-correct="2" data-evidence="20a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">sampler later,</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">sampler;</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">sampler,</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">sampler, later,</span></button>
+          </div>
+          <div class="feedback" id="fb-q20"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 8: Transitions & Synthesis Set 1 -->
+    <section class="module" id="m8">
+      <div class="module-head">
+        <div class="module-badge">8</div>
+        <div><h2>Transitions & Synthesis</h2><div class="subtitle">Logical connections · Set 1</div></div>
+        <div class="timechip">~12 min</div>
+      </div>
+      <div class="teach">
+        <p>Transition questions ask you to choose the word or phrase that <b>best connects</b> ideas between sentences.</p>
+        <ul class="steps">
+          <li><div class="stepnum">1</div>Read the sentence before and after the blank.</li>
+          <li><div class="stepnum">2</div>Identify the relationship: cause/effect, contrast, addition, sequence, etc.</li>
+          <li><div class="stepnum">3</div>Select the transition that matches that relationship.</li>
+        </ul>
+      </div>
+
+      <!-- Q21: King Jr. holiday bill -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 26</div>
+        <div class="qcard-body">
+          <div class="passage" id="p21">
+            In 1968, US Congressman John Conyers introduced a bill to establish a national holiday in honor of Dr. Martin Luther King Jr. The bill didn't make it to a vote, but Conyers was determined. He teamed up with Shirley Chisholm, the first Black woman to be elected to Congress, and they resubmitted the bill every session for the next fifteen years. <span class="ev" data-ev="21a">in 1983, the bill passed.<span class="evidence-tag">TRANSITION</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical transition?</div>
+          <div class="choices" data-qid="q21" data-correct="2" data-evidence="21a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">Instead,</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Likewise,</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Finally,</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">Additionally,</span></button>
+          </div>
+          <div class="feedback" id="fb-q21"></div>
+        </div>
+      </div>
+
+      <!-- Q22: Mauna Loa -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 27</div>
+        <div class="qcard-body">
+          <div class="passage" id="p22">
+            Geoscientists have long considered Hawaii's Mauna Loa volcano to be Earth's largest shield volcano by volume, measuring approximately 74,000 cubic kilometers. <span class="ev" data-ev="22a">according to a 2020 study by local geoscientist Michael Garcia, Hawaii's Puhahonu shield volcano is significantly larger, boasting a volume of about 148,000 cubic kilometers.<span class="evidence-tag">TRANSITION</span></span>
+          </div>
+          <div class="q-stem">Which choice completes the text with the most logical transition?</div>
+          <div class="choices" data-qid="q22" data-correct="3" data-evidence="22a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">Secondly,</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Consequently,</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Moreover,</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">However,</span></button>
+          </div>
+          <div class="feedback" id="fb-q22"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 9: Transitions & Synthesis Set 2 -->
+    <section class="module" id="m9">
+      <div class="module-head">
+        <div class="module-badge">9</div>
+        <div><h2>Transitions & Synthesis</h2><div class="subtitle">Logical connections · Set 2</div></div>
+        <div class="timechip">~12 min</div>
+      </div>
+      <div class="teach">
+        <p>Continue practicing transitions and synthesis questions. Pay attention to how ideas <b>flow</b> from one sentence to the next.</p>
+      </div>
+
+      <!-- Q23: Baking soda vs powder -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 31</div>
+        <div class="qcard-body">
+          <div class="passage" id="p23">
+            <span class="ev" data-ev="23a">Chemical leavening agents cause carbon dioxide to be released within a liquid batter, making the batter rise as it bakes. Baking soda and baking powder are chemical leavening agents. Baking soda is pure sodium bicarbonate. To produce carbon dioxide, baking soda needs to be mixed with liquid and an acidic ingredient such as honey. Baking powder is a mixture of sodium bicarbonate and an acid. To produce carbon dioxide, baking powder needs to be mixed with liquid but not with an acidic ingredient.<span class="evidence-tag">NOTES</span></span>
+          </div>
+          <div class="q-stem">The student wants to emphasize a difference between baking soda and baking powder. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div>
+          <div class="choices" data-qid="q23" data-correct="3" data-evidence="23a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">To make batters rise, bakers use chemical leavening agents such as baking soda and baking powder.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Baking soda and baking powder are chemical leavening agents that, when mixed with other ingredients, cause carbon dioxide to be released within a batter.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">Baking soda is pure sodium bicarbonate, and honey is a type of acidic ingredient.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">To produce carbon dioxide within a liquid batter, baking soda needs to be mixed with an acidic ingredient, whereas baking powder does not.</span></button>
+          </div>
+          <div class="feedback" id="fb-q23"></div>
+        </div>
+      </div>
+
+      <!-- Q24: Soo Sunny Park -->
+      <div class="qcard">
+        <div class="qcard-head"><i></i>MODULE 1 · QUESTION 32</div>
+        <div class="qcard-body">
+          <div class="passage" id="p24">
+            <span class="ev" data-ev="24a">Soo Sunny Park is a Korean American artist who uses light as her primary medium of expression. She created her work Unwoven Light in 2013. Unwoven Light featured a chain-link fence fitted with iridescent plexiglass tiles. When light passed through the fence, colorful prisms formed.<span class="evidence-tag">NOTES</span></span>
+          </div>
+          <div class="q-stem">The student wants to describe Unwoven Light to an audience unfamiliar with Soo Sunny Park. Which choice most effectively uses relevant information from the notes to accomplish this goal?</div>
+          <div class="choices" data-qid="q24" data-correct="3" data-evidence="24a">
+            <button class="choice"><span class="choice-letter">A</span><span class="choice-text">Park's 2013 installation Unwoven Light, which included a chain-link fence and iridescent tiles made from plexiglass, featured light as its primary medium of expression.</span></button>
+            <button class="choice"><span class="choice-letter">B</span><span class="choice-text">Korean American light artist Soo Sunny Park created Unwoven Light in 2013.</span></button>
+            <button class="choice"><span class="choice-letter">C</span><span class="choice-text">The chain-link fence in Soo Sunny Park's Unwoven Light was fitted with tiles made from iridescent plexiglass.</span></button>
+            <button class="choice"><span class="choice-letter">D</span><span class="choice-text">In Unwoven Light, a 2013 work by Korean American artist Soo Sunny Park, light formed colorful prisms as it passed through a fence Park had fitted with iridescent tiles.</span></button>
+          </div>
+          <div class="feedback" id="fb-q24"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECAP -->
+    <section class="module" id="recap">
+      <div class="module-head">
+        <div class="module-badge">✓</div>
+        <div><h2>Strategy checklist &amp; final framework</h2><div class="subtitle">Everything you covered in this session</div></div>
+      </div>
+      <div class="recap-grid" id="recapGrid">
+        <div class="recap-item" data-linked="q1"><span class="recap-check">1</span>Words in Context · OSIRIS-REx</div>
+        <div class="recap-item" data-linked="q2"><span class="recap-check">2</span>Words in Context · Moon surface</div>
+        <div class="recap-item" data-linked="q3"><span class="recap-check">3</span>Words in Context · Handedness</div>
+        <div class="recap-item" data-linked="q4"><span class="recap-check">4</span>Words in Context · Bosch influence</div>
+        <div class="recap-item" data-linked="q5"><span class="recap-check">5</span>Words in Context · Fashion resale</div>
+        <div class="recap-item" data-linked="q6"><span class="recap-check">6</span>Words in Context · Carbon nanotubes</div>
+        <div class="recap-item" data-linked="q7"><span class="recap-check">7</span>Words in Context · Particle physicists</div>
+        <div class="recap-item" data-linked="q8"><span class="recap-check">8</span>Words in Context · Little Foot</div>
+        <div class="recap-item" data-linked="q9"><span class="recap-check">9</span>Main Idea · Shop owner</div>
+        <div class="recap-item" data-linked="q10"><span class="recap-check">10</span>Structure · Black Finger poem</div>
+        <div class="recap-item" data-linked="q11"><span class="recap-check">11</span>Structure · Whitman poem</div>
+        <div class="recap-item" data-linked="q12"><span class="recap-check">12</span>Function · Mimosa tree</div>
+        <div class="recap-item" data-linked="q13"><span class="recap-check">13</span>Texts · Social systems</div>
+        <div class="recap-item" data-linked="q14"><span class="recap-check">14</span>Main Idea · The Secret Garden</div>
+        <div class="recap-item" data-linked="q15"><span class="recap-check">15</span>Evidence · Organic farms</div>
+        <div class="recap-item" data-linked="q16"><span class="recap-check">16</span>Evidence · Flycatcher hypothesis</div>
+        <div class="recap-item" data-linked="q17"><span class="recap-check">17</span>Grammar · Ghostwriters</div>
+        <div class="recap-item" data-linked="q18"><span class="recap-check">18</span>Grammar · Wood frog</div>
+        <div class="recap-item" data-linked="q19"><span class="recap-check">19</span>Grammar · Etel Adnan</div>
+        <div class="recap-item" data-linked="q20"><span class="recap-check">20</span>Grammar · Marie Watt</div>
+        <div class="recap-item" data-linked="q21"><span class="recap-check">21</span>Transition · King Jr. bill</div>
+        <div class="recap-item" data-linked="q22"><span class="recap-check">22</span>Transition · Mauna Loa</div>
+        <div class="recap-item" data-linked="q23"><span class="recap-check">23</span>Synthesis · Baking soda vs powder</div>
+        <div class="recap-item" data-linked="q24"><span class="recap-check">24</span>Synthesis · Soo Sunny Park</div>
+      </div>
+      <div class="teach" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Final SAT Reading &amp; Writing framework</h3>
+        <ol class="framework-list">
+          <li><b>Identify the task</b> — what exactly is the question asking?</li>
+          <li><b>Apply the right strategy</b> — vocabulary? evidence? grammar? purpose? inference?</li>
+          <li><b>Find the evidence</b> — return to the text whenever necessary.</li>
+          <li><b>Eliminate traps</b> — unsupported, irrelevant, overly broad, or extreme choices.</li>
+          <li><b>Manage your time</b> — flag it → move on → return later.</li>
+          <li><b>Learn from every mistake</b> — don't just record your score; identify the reason for every error.</li>
+        </ol>
+      </div>
+      <div class="score-summary">
+        <div class="big" id="finalScore">0/24</div>
+        <p>The goal is not simply to read faster. The goal is to make better decisions faster. Revisit any strategy above where you missed the practice question before your next full-length test.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  (function() {
+    // ----- SESSION TIMER -----
+    const TOTAL_SECONDS = 120 * 60;
+    let sessionSeconds = TOTAL_SECONDS;
+    let sessionRunning = false;
+    let sessionInterval = null;
+    const sessionTimerEl = document.getElementById('sessionTimer');
+    const timerBtn = document.getElementById('timerBtn');
+    const startCta = document.getElementById('startSession');
+
+    function fmt(s) {
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+    function tickSession() {
+      if (sessionSeconds <= 0) {
+        clearInterval(sessionInterval);
+        sessionRunning = false;
+        timerBtn.textContent = 'Start';
+        return;
+      }
+      sessionSeconds--;
+      sessionTimerEl.textContent = fmt(sessionSeconds);
+      if (sessionSeconds <= 600) sessionTimerEl.classList.add('low');
+    }
+    function toggleSession() {
+      if (sessionRunning) {
+        clearInterval(sessionInterval);
+        sessionRunning = false;
+        timerBtn.textContent = 'Resume';
+        startCta.textContent = 'Resume timer';
+      } else {
+        sessionInterval = setInterval(tickSession, 1000);
+        sessionRunning = true;
+        timerBtn.textContent = 'Pause';
+        startCta.textContent = 'Timer running';
+      }
+    }
+    timerBtn.addEventListener('click', toggleSession);
+    startCta.addEventListener('click', toggleSession);
+
+    // ----- QUESTION LOGIC -----
+    const TOTAL_Q = 24;
+    const answered = {};
+    const scorePill = document.getElementById('scorePill');
+    const finalScore = document.getElementById('finalScore');
+    const progressFill = document.getElementById('progressFill');
+
+    const explanations = {
+      q1: { right: "Correct — 'collected' means to gather or bring together, which fits the context of gathering a sample from the asteroid.", wrong: "The context indicates the spacecraft gathered a sample. 'Attached' doesn't make sense, 'followed' is incorrect, and 'replaced' doesn't fit." },
+      q2: { right: "Correct — 'reflect' means to show or represent, which fits the context of the Moon's surface showing early impact events.", wrong: "The surface would 'reflect' or show the impacts. 'Receive' and 'evaluate' are too active, and 'mimic' is incorrect." },
+      q3: { right: "Correct — 'recognizable' means able to be identified, which fits the context of handedness being less obvious in animals.", wrong: "The context indicates the trait is harder to see or identify in animals, making 'recognizable' the best fit." },
+      q4: { right: "Correct — 'unimportant' means not significant, which fits the context of saying it's not hard to recognize Bosch's influence.", wrong: "The phrase 'by no means' + 'unimportant' creates a double negative meaning 'it is important to recognize.'" },
+      q5: { right: "Correct — 'predicted' means to forecast or estimate, which fits analysts looking to the future.", wrong: "Analysts are making a forecast about the future, so 'predicted' is the logical choice." },
+      q6: { right: "Correct — 'overcome' means to succeed in dealing with a problem, which fits the context of solving the delivery difficulty.", wrong: "The problem of delivering molecules needs to be solved or 'overcome,' not 'conceptualized' or 'neglected.'" },
+      q7: { right: "Correct — 'inspecting' means examining closely, which fits the context of studying subatomic particles.", wrong: "The text says they 'closely examine' the particles, which is the definition of 'inspecting.'" },
+      q8: { right: "Correct — 'comparable to' means similar to, which fits the context of the bones being like those of climbing apes.", wrong: "The bones were found to be similar to apes that climb, so 'comparable to' is the best fit." },
+      q9: { right: "Correct — The text shows the shop owner both complaining about the picture and secretly being proud of it, revealing conflicted feelings.", wrong: "The focus is on the owner's mixed feelings — he complains but is secretly proud." },
+      q10: { right: "Correct — The speaker describes the cypress tree and then asks questions about its meaning.", wrong: "The structure is: description of the sight → reflection on what it means." },
+      q11: { right: "Correct — The speaker directly addresses a criticism ('charged against me') and then announces his plan to establish 'the institution of the dear love of comrades.'", wrong: "The text starts with a specific criticism and ends with a grand ambition." },
+      q12: { right: "Correct — The third sentence ('But evolutionary links...') presents a general principle that the example of the mimosa tree and beetle illustrates.", wrong: "The sentence provides a general statement that the specific case exemplifies." },
+      q13: { right: "Correct — Graeber and Wengrow argue that social structures have always been flexible, not following a linear progression through stages.", wrong: "They challenge the idea of a linear, stage-based progression." },
+      q14: { right: "Correct — The text emphasizes that Mary was 'pleased with her work' and found it 'like a fascinating sort of play.'", wrong: "The text shows Mary's satisfaction and engagement with the garden work." },
+      q15: { right: "Correct — According to the graph, Washington had between 600 and 800 organic farms.", wrong: "The graph shows Washington in the 600-800 range." },
+      q16: { right: "Correct — If the pitch difference grows over generations, it supports the idea that female preference drives divergence.", wrong: "This shows evolution in the direction the hypothesis predicts, providing support." },
+      q17: { right: "Correct — 'people's stories' uses the correct plural possessive form.", wrong: "The possessive plural of 'people' is 'people's,' and 'stories' is the plural of 'story.'" },
+      q18: { right: "Correct — 'survives' is in the present tense, which fits the general statement about how the wood frog survives.", wrong: "The text is describing a general biological fact, so the present tense 'survives' is correct." },
+      q19: { right: "Correct — 'is' agrees with the singular subject 'the triangle.'", wrong: "The subject is 'triangle,' which is singular, so the verb must be singular ('is')." },
+      q20: { right: "Correct — A comma is needed to separate the two independent clauses in the compound sentence.", wrong: "The sentence uses a comma before the coordinating conjunction to join two independent clauses." },
+      q21: { right: "Correct — 'Finally' indicates the conclusion of a sequence after many years of effort.", wrong: "After resubmitting for fifteen years, 'finally' signals the long-awaited conclusion." },
+      q22: { right: "Correct — 'However' indicates a contrast between the long-held belief and the new finding.", wrong: "The new study contradicts the previous belief, so 'however' is the correct contrast transition." },
+      q23: { right: "Correct — This emphasizes the key difference: baking soda needs an acidic ingredient, but baking powder does not.", wrong: "The goal is to emphasize the difference, and this option directly contrasts the two requirements." },
+      q24: { right: "Correct — This choice effectively introduces the artist and describes the artwork in an engaging way for an unfamiliar audience.", wrong: "This provides the most complete and engaging introduction to both the artist and the work." }
+    };
+
+    function updateScore() {
+      let correctCount = 0, answeredCount = 0;
+      for (let k in answered) {
+        answeredCount++;
+        if (answered[k]) correctCount++;
+      }
+      scorePill.textContent = 'Score ' + correctCount + '/' + TOTAL_Q;
+      finalScore.textContent = correctCount + '/' + TOTAL_Q;
+      progressFill.style.width = Math.round((answeredCount / TOTAL_Q) * 100) + '%';
+    }
+
+    document.querySelectorAll('.choices').forEach(function(block) {
+      const qid = block.getAttribute('data-qid');
+      const correctIdx = parseInt(block.getAttribute('data-correct'), 10);
+      const evId = block.getAttribute('data-evidence');
+      const buttons = block.querySelectorAll('.choice');
+      const fb = document.getElementById('fb-' + qid);
+
+      buttons.forEach(function(btn, idx) {
+        btn.addEventListener('click', function() {
+          if (block.classList.contains('locked')) return;
+          block.classList.add('locked');
+          const isCorrect = (idx === correctIdx);
+          answered[qid] = isCorrect;
+
+          buttons.forEach(function(b, i) {
+            b.disabled = true;
+            if (i === correctIdx) b.classList.add('correct');
+            else if (i === idx) b.classList.add('incorrect');
+            else b.classList.add('dim');
+          });
+
+          const ex = explanations[qid] || { right: 'Correct.', wrong: 'See the highlighted proof above.' };
+          fb.innerHTML = '<div class="verdict ' + (isCorrect ? 'right' : 'wrong') + '"><span class="dot"></span>' + (isCorrect ? 'Correct' : 'Not quite — the answer is ' + String.fromCharCode(65 + correctIdx)) + '</div>' + (isCorrect ? ex.right : ex.wrong);
+          fb.classList.add('show');
+
+          if (evId) {
+            const span = document.querySelector('.ev[data-ev="' + evId + '"]');
+            if (span) {
+              span.classList.add('lit');
+              setTimeout(function() { span.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 160);
+            }
+          }
+
+          const recapItem = document.querySelector('.recap-item[data-linked="' + qid + '"]');
+          if (recapItem) {
+            recapItem.classList.add('on');
+            recapItem.querySelector('.recap-check').textContent = '✓';
+          }
+
+          const moduleSection = block.closest('.module');
+          if (moduleSection) {
+            const navlink = document.querySelector('.navlink[data-target="' + moduleSection.id + '"]');
+            if (navlink) navlink.classList.add('done');
+          }
+
+          updateScore();
+        });
+      });
+    });
+
+    // ----- NAVIGATION -----
+    document.querySelectorAll('.navlink').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.getElementById(link.getAttribute('data-target'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ----- ACTIVE SECTION OBSERVER -----
+    const sections = document.querySelectorAll('.module, .hero');
+    const navLinks = document.querySelectorAll('.navlink');
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector('.navlink[data-target="' + entry.target.id + '"]');
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    updateScore();
+  })();
+</script>
+
+</body>
+</html>
